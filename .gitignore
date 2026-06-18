@@ -1,0 +1,9 @@
+# OS / editor cruft
+.DS_Store
+Thumbs.db
+*.log
+
+# Local dev / host build output (none needed — this is a static site)
+.vercel
+.netlify
+node_modules/

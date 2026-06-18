@@ -1,0 +1,7 @@
+# Netlify config — static site, no build step.
+# "Pretty URLs" (clean URLs like /services) are ON by default on Netlify,
+# so /services serves services.html automatically.
+
+[build]
+  publish = "."
+  command = ""
