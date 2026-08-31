@@ -557,3 +557,15 @@ section { scroll-margin-top: 130px; }
 .text-center { text-align: center; }
 .mt-2 { margin-top: 2rem; }
 .hidden { display: none; }
+
+/* Bottom-left legal disclaimer — intentionally tiny, always visible */
+.nlc-badge {
+  position: fixed; left: 8px; bottom: 8px; z-index: 400;
+  font-size: 9px; line-height: 1.2; letter-spacing: .04em;
+  font-weight: 700; text-transform: uppercase;
+  color: #3a3a3a; background: rgba(255,255,255,.88);
+  border: 1px solid rgba(0,0,0,.14); border-radius: 4px;
+  padding: 3px 6px; pointer-events: none; user-select: none;
+  box-shadow: 0 1px 4px rgba(0,0,0,.12);
+}
+@media (max-width: 480px) { .nlc-badge { font-size: 8px; padding: 2px 5px; } }

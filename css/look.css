@@ -382,3 +382,15 @@ section { scroll-margin-top: 110px; }
   .lk-grid, .lk-why, .lk-footer-grid, .lk-ribbon { grid-template-columns: 1fr; }
   .lk-hero-cta .btn, .lk-cta-box .lk-hero-cta .btn { width: 100%; }
 }
+
+/* Bottom-left legal disclaimer — intentionally tiny, always visible */
+.nlc-badge {
+  position: fixed; left: 8px; bottom: 8px; z-index: 400;
+  font-size: 9px; line-height: 1.2; letter-spacing: .04em;
+  font-weight: 700; text-transform: uppercase;
+  color: rgba(255,255,255,.72); background: rgba(12,13,17,.82);
+  border: 1px solid rgba(255,255,255,.16); border-radius: 4px;
+  padding: 3px 6px; pointer-events: none; user-select: none;
+  backdrop-filter: blur(4px);
+}
+@media (max-width: 480px) { .nlc-badge { font-size: 8px; padding: 2px 5px; } }
