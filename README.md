@@ -3,7 +3,7 @@
 A fast, static, SEO-optimized marketing site for **TM AC & Heating Solutions**, a residential HVAC company serving Mohave Valley, Fort Mohave & Bullhead City, AZ.
 
 - **Stack:** plain semantic HTML5 + CSS + a tiny bit of vanilla JavaScript. **No build step, no backend, no database.**
-- The contact form has no server — on submit it composes a WhatsApp message from the field values and opens `wa.me`.
+- The contact form has no server — on submit it composes a text message from the field values and opens the visitor's SMS app (`sms:+19287681300`).
 
 ### Two designs, same content, chosen by URL
 The project ships **two complete websites** with identical business info but totally different looks:
@@ -29,7 +29,7 @@ python3 -m http.server 8765      # then open http://localhost:8765
 npx serve .
 ```
 
-> You can also just double-click `index.html`. All navigation, the interactive map and the WhatsApp links work the same locally and once deployed.
+> You can also just double-click `index.html`. All navigation, the interactive map and the call/text links work the same locally and once deployed.
 
 ---
 
@@ -85,7 +85,7 @@ grep -rn "EXAMPLE-DOMAIN.com" .
 All placeholders live in `/assets/` (they're currently a copy of your logo image):
 - **Logo:** replace `/assets/logo.png`. Used in every page header (`.brand img`) and footer (`.footer-brand img`). The logo has a white outline, so it's shown on a light/white safe-area — keep that in mind if you change colors.
 - **Favicon:** replace `/assets/favicon.png` (browser tab icon + Apple touch icon).
-- **Social share image:** replace `/assets/og-image.png` — ideally a 1200×630 px image (this is what shows when the site is shared on Facebook/X/WhatsApp).
+- **Social share image:** replace `/assets/og-image.png` — ideally a 1200×630 px image (this is what shows when the site is shared on Facebook/X/messaging apps).
 - **Brand logos:** drop Goodman/Amana logo files into `/assets/brands/` and replace the text boxes in the "Brands band" section of `index.html` (look for `<div class="brand-box">`).
 
 > Filenames are referenced throughout the HTML. Keep the same names (`logo.png`, `favicon.png`, `og-image.png`) and you won't need to touch any code.
@@ -113,9 +113,8 @@ To use a specific location or a Google Business Profile pin instead:
 
 ## 4. Other things you may want to edit
 
-- **Phone / WhatsApp number:** currently `+1 928-768-1300`. It appears as `tel:+19287681300` links, the `wa.me/19287681300` WhatsApp links, and the digits-only constant `WHATSAPP_NUMBER` at the top of `js/main.js`. Update all if the number changes (`grep -rn "9287681300" .`).
-  - ⚠️ **WhatsApp "number not found"?** The `wa.me` links are correctly formatted. WhatsApp will say the number is invalid/not found **until that phone line has an active WhatsApp (or WhatsApp Business) account**. Install WhatsApp Business on the (928) 768-1300 line and the links + the chat button will open the chat normally. Nothing in the code needs to change.
-- **Hours:** "Open 7 Days a Week · 6AM–8PM" appears in the header top-bar of each page and in the JSON-LD `openingHoursSpecification` (`opens`/`closes`). Update both.
+- **Phone number:** currently `+1 928-768-1300`. It appears as `tel:+19287681300` links, the `sms:+19287681300` text links, and the `SMS_NUMBER` constant at the top of `js/main.js` (and inline in `js/look.js`). Update all if the number changes (`grep -rn "9287681300" .`).
+- **Hours:** "Open 7 Days a Week · 24 Hours" appears in the header top-bar of each page and in the JSON-LD `openingHoursSpecification` (`opens`/`closes`, currently `00:00`–`23:59`). Update both.
 - **Social links:** footer "Follow Us" icons currently point to `#` (placeholders). Add real Facebook/Instagram/Google URLs, and add them to the JSON-LD `sameAs` array in each page for SEO.
 - **Hero background:** the hero uses a CSS gradient (fast, no image). To use a real desert/AC photo, see the comment in `css/styles.css` under `.hero` and set a `background-image`.
 
@@ -128,7 +127,7 @@ To use a specific location or a Google Business Profile pin instead:
 ├── index.html          # Home
 ├── services.html       # Services
 ├── about.html          # About Us
-├── contact.html        # Contact (form → WhatsApp)
+├── contact.html        # Contact (form → text message)
 ├── 404.html            # Not-found page
 ├── robots.txt
 ├── sitemap.xml
@@ -143,7 +142,7 @@ To use a specific location or a Google Business Profile pin instead:
 ├── css/
 │   └── styles.css      # all styling (brand colors as CSS variables at top)
 └── js/
-    └── main.js         # hamburger menu + contact-form-to-WhatsApp
+    └── main.js         # nav drawer + sticky call bar + contact-form-to-SMS
 ```
 
 ## SEO included

@@ -1,22 +1,32 @@
 /* =========================================================
    TM AC & Heating — "LOOK" edition JS
-   nav · header scroll · cursor glow · reveal · map · form->WhatsApp
+   nav · header scroll · cursor glow · reveal · map · form->text message
    ========================================================= */
 (function () {
   "use strict";
-  var WA = "19287681300";
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   /* mobile nav */
   var toggle = document.querySelector(".lk-toggle");
   var nav = document.getElementById("primary-nav");
   if (toggle && nav) {
-    toggle.addEventListener("click", function () {
-      var open = nav.classList.toggle("open");
+    var setNav = function (open) {
+      nav.classList.toggle("open", open);
+      document.body.classList.toggle("nav-open", open);
       toggle.setAttribute("aria-expanded", open ? "true" : "false");
+      toggle.setAttribute("aria-label", open ? "Close menu" : "Menu");
+    };
+    toggle.addEventListener("click", function () { setNav(!nav.classList.contains("open")); });
+    nav.addEventListener("click", function (e) { if (e.target.closest("a")) setNav(false); });
+    document.addEventListener("click", function (e) {
+      if (!nav.classList.contains("open")) return;
+      if (e.target.closest(".lk-header")) return;
+      setNav(false);
     });
-    nav.addEventListener("click", function (e) { if (e.target.closest("a")) { nav.classList.remove("open"); toggle.setAttribute("aria-expanded", "false"); } });
-    document.addEventListener("keydown", function (e) { if (e.key === "Escape") { nav.classList.remove("open"); toggle.setAttribute("aria-expanded", "false"); } });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") setNav(false); });
+    window.addEventListener("resize", function () {
+      if (window.innerWidth > 860 && nav.classList.contains("open")) setNav(false);
+    });
   }
 
   /* header scroll state */
@@ -64,7 +74,13 @@
     });
   }
 
-  /* contact form -> WhatsApp */
+  /* contact form -> text message */
+  /* Build an SMS link that works on both iOS and Android */
+  function smsLink(number, body) {
+    var isIOS = /iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent) && "ontouchend" in document;
+    return "sms:" + number + (isIOS ? "&" : "?") + "body=" + encodeURIComponent(body);
+  }
+
   var form = document.getElementById("contact-form");
   if (!form) return;
   var success = document.getElementById("form-success");
@@ -82,7 +98,7 @@
     if (email.value.trim()) lines.push("Email: " + email.value.trim());
     lines.push("", "Message: " + message.value.trim());
     if (success) success.classList.add("show");
-    window.open("https://wa.me/" + WA + "?text=" + encodeURIComponent(lines.join("\n")), "_blank", "noopener");
+    window.location.href = smsLink("+19287681300", lines.join("\n"));
     form.reset();
   });
 })();

@@ -1,36 +1,59 @@
 /* =========================================================
    TM AC & Heating Solutions — site JS (vanilla, no deps)
    1) Mobile hamburger menu
-   2) Contact form -> builds a WhatsApp message (no backend)
+   2) Contact form -> opens the phone's text-message app (no backend)
    3) Interactive service-area map (city chips switch the map)
    4) Scroll-reveal animations + sticky-header shadow
    ========================================================= */
 (function () {
   "use strict";
 
-  var WHATSAPP_NUMBER = "19287681300"; // +1 928-768-1300, digits only for wa.me
+  var SMS_NUMBER = "+19287681300";
+  /* Build an SMS link that works on both iOS and Android */
+  function smsLink(number, body) {
+    var isIOS = /iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent) && "ontouchend" in document;
+    return "sms:" + number + (isIOS ? "&" : "?") + "body=" + encodeURIComponent(body);
+  }
+
 
   /* ---------- 1) Mobile nav toggle ---------- */
   var toggle = document.querySelector(".nav-toggle");
   var nav = document.getElementById("primary-nav");
 
   if (toggle && nav) {
-    toggle.addEventListener("click", function () {
-      var open = nav.classList.toggle("open");
+    var setNav = function (open) {
+      nav.classList.toggle("open", open);
+      document.body.classList.toggle("nav-open", open);
       toggle.setAttribute("aria-expanded", open ? "true" : "false");
+      toggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+    };
+
+    toggle.addEventListener("click", function () {
+      setNav(!nav.classList.contains("open"));
     });
+
+    // Tapping a link closes the drawer
     nav.addEventListener("click", function (e) {
-      if (e.target.closest("a")) {
-        nav.classList.remove("open");
-        toggle.setAttribute("aria-expanded", "false");
-      }
+      if (e.target.closest("a")) setNav(false);
     });
+
+    // Tapping the dimmed page behind it closes the drawer too
+    document.addEventListener("click", function (e) {
+      if (!nav.classList.contains("open")) return;
+      if (e.target.closest(".site-header")) return;
+      setNav(false);
+    });
+
     document.addEventListener("keydown", function (e) {
       if (e.key === "Escape" && nav.classList.contains("open")) {
-        nav.classList.remove("open");
-        toggle.setAttribute("aria-expanded", "false");
+        setNav(false);
         toggle.focus();
       }
+    });
+
+    // Never leave the drawer stuck open when rotating back to desktop
+    window.addEventListener("resize", function () {
+      if (window.innerWidth > 860 && nav.classList.contains("open")) setNav(false);
     });
   }
 
@@ -87,7 +110,7 @@
     });
   }
 
-  /* ---------- 5) Contact form -> WhatsApp ---------- */
+  /* ---------- 5) Contact form -> text message ---------- */
   var form = document.getElementById("contact-form");
   if (!form) return;
 
@@ -137,11 +160,8 @@
     if (email.value.trim()) lines.push("Email: " + email.value.trim());
     lines.push("", "Message: " + message.value.trim());
 
-    var text = encodeURIComponent(lines.join("\n"));
-    var url = "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + text;
-
     if (success) success.classList.add("show");
-    window.open(url, "_blank", "noopener");
+    window.location.href = smsLink(SMS_NUMBER, lines.join("\n"));
 
     form.reset();
   });
